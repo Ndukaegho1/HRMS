@@ -1,0 +1,147 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: hrcs-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    container_name: hrcs-api-gateway
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./services/api-gateway/.env
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:4001
+      USER_SERVICE_URL: http://user-service:4002
+      PATIENT_SERVICE_URL: http://patient-service:4003
+      CONSULTATION_SERVICE_URL: http://consultation-service:4004
+      QUEUE_SERVICE_URL: http://queue-service:4005
+      PRESCRIPTION_SERVICE_URL: http://prescription-service:4006
+      FILE_SERVICE_URL: http://file-service:4007
+      NOTIFICATION_SERVICE_URL: http://notification-service:4008
+    depends_on:
+      - auth-service
+      - user-service
+      - patient-service
+      - consultation-service
+      - queue-service
+      - prescription-service
+      - file-service
+      - notification-service
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    container_name: hrcs-auth-service
+    restart: unless-stopped
+    ports:
+      - "4001:4001"
+    env_file:
+      - ./services/auth-service/.env
+    depends_on:
+      - mongodb
+
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user-service/Dockerfile
+    container_name: hrcs-user-service
+    restart: unless-stopped
+    ports:
+      - "4002:4002"
+    env_file:
+      - ./services/user-service/.env
+    depends_on:
+      - mongodb
+
+  patient-service:
+    build:
+      context: .
+      dockerfile: services/patient-service/Dockerfile
+    container_name: hrcs-patient-service
+    restart: unless-stopped
+    ports:
+      - "4003:4003"
+    env_file:
+      - ./services/patient-service/.env
+    depends_on:
+      - mongodb
+
+  consultation-service:
+    build:
+      context: .
+      dockerfile: services/consultation-service/Dockerfile
+    container_name: hrcs-consultation-service
+    restart: unless-stopped
+    ports:
+      - "4004:4004"
+    env_file:
+      - ./services/consultation-service/.env
+    depends_on:
+      - mongodb
+
+  queue-service:
+    build:
+      context: .
+      dockerfile: services/queue-service/Dockerfile
+    container_name: hrcs-queue-service
+    restart: unless-stopped
+    ports:
+      - "4005:4005"
+    env_file:
+      - ./services/queue-service/.env
+    depends_on:
+      - mongodb
+
+  prescription-service:
+    build:
+      context: .
+      dockerfile: services/prescription-service/Dockerfile
+    container_name: hrcs-prescription-service
+    restart: unless-stopped
+    ports:
+      - "4006:4006"
+    env_file:
+      - ./services/prescription-service/.env
+    depends_on:
+      - mongodb
+
+  file-service:
+    build:
+      context: .
+      dockerfile: services/file-service/Dockerfile
+    container_name: hrcs-file-service
+    restart: unless-stopped
+    ports:
+      - "4007:4007"
+    env_file:
+      - ./services/file-service/.env
+    depends_on:
+      - mongodb
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: services/notification-service/Dockerfile
+    container_name: hrcs-notification-service
+    restart: unless-stopped
+    ports:
+      - "4008:4008"
+    env_file:
+      - ./services/notification-service/.env
+    depends_on:
+      - mongodb
+
+volumes:
+  mongodb_data:

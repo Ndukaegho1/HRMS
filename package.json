@@ -1,0 +1,22 @@
+{
+  "name": "hospital-remote-consultation-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hospital Remote Consultation System (HRCS) monorepo",
+  "workspaces": [
+    "frontend",
+    "shared",
+    "services/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w @hrcs/shared",
+    "dev": "npm run build -w @hrcs/shared && npm run dev --workspaces --if-present",
+    "build": "npm run build -w @hrcs/shared && npm run build -w @hrcs/frontend && npm run build -w @hrcs/api-gateway && npm run build -w @hrcs/auth-service && npm run build -w @hrcs/user-service && npm run build -w @hrcs/patient-service && npm run build -w @hrcs/consultation-service && npm run build -w @hrcs/queue-service && npm run build -w @hrcs/prescription-service && npm run build -w @hrcs/file-service && npm run build -w @hrcs/notification-service",
+    "start": "npm run start --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run build -w @hrcs/shared && npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
