@@ -27,6 +27,11 @@ export const navigationItems: NavItem[] = [
     roles: ["admin"]
   },
   {
+    label: "Queue",
+    path: "/admin/queue",
+    roles: ["admin"]
+  },
+  {
     label: "Consultations",
     path: "/admin/consultations",
     roles: ["admin"]
@@ -64,6 +69,11 @@ export const navigationItems: NavItem[] = [
   {
     label: "Patient Queue",
     path: "/nurse/queue",
+    roles: ["nurse"]
+  },
+  {
+    label: "Consultation Room",
+    path: "/nurse/consultation",
     roles: ["nurse"]
   },
   {

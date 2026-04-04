@@ -11,8 +11,9 @@ import { AdminDashboardPage } from "../../pages/admin/AdminDashboardPage";
 import { DoctorsPage } from "../../pages/admin/DoctorsPage";
 import { NursesPage } from "../../pages/admin/NursesPage";
 import { DepartmentsPage } from "../../pages/admin/DepartmentsPage";
+import { AdminConsultationsPage } from "../../pages/admin/AdminConsultationsPage";
+import { AdminQueuePage } from "../../pages/admin/AdminQueuePage";
 import { PatientsPage } from "../../pages/admin/PatientsPage";
-import { ConsultationsPage } from "../../pages/admin/ConsultationsPage";
 import { SettingsPage } from "../../pages/admin/SettingsPage";
 import { DoctorDashboardPage } from "../../pages/doctor/DoctorDashboardPage";
 import { DoctorQueuePage } from "../../pages/doctor/DoctorQueuePage";
@@ -24,6 +25,7 @@ import { RegisterPatientPage } from "../../pages/nurse/RegisterPatientPage";
 import { NurseQueuePage } from "../../pages/nurse/NurseQueuePage";
 import { NursePatientFolderPage } from "../../pages/nurse/NursePatientFolderPage";
 import { NurseConsultationPage } from "../../pages/nurse/NurseConsultationPage";
+import NurseConsultationRoomPage from "../../pages/nurse/NurseConsultationRoomPage";
 import { UploadsPage } from "../../pages/nurse/UploadsPage";
 import { HomePage } from "../../pages/shared/HomePage";
 import { UnauthorizedPage } from "../../pages/shared/UnauthorizedPage";
@@ -82,8 +84,9 @@ export default function AppRouter() {
               <Route path="doctors" element={<DoctorsPage />} />
               <Route path="nurses" element={<NursesPage />} />
               <Route path="departments" element={<DepartmentsPage />} />
+              <Route path="queue" element={<AdminQueuePage />} />
               <Route path="patients" element={<PatientsPage />} />
-              <Route path="consultations" element={<ConsultationsPage />} />
+              <Route path="consultations" element={<AdminConsultationsPage />} />
               <Route path="settings" element={<SettingsPage />} />
               <Route index element={<Navigate to="dashboard" replace />} />
             </Route>
@@ -114,6 +117,10 @@ export default function AppRouter() {
               <Route path="patients/:patientId" element={<NursePatientFolderPage />} />
               <Route path="patients" element={<Navigate to="/nurse/queue" replace />} />
               <Route path="consultation" element={<NurseConsultationPage />} />
+              <Route
+                path="consultations/:consultationId/room"
+                element={<NurseConsultationRoomPage />}
+              />
               <Route path="uploads" element={<UploadsPage />} />
               <Route index element={<Navigate to="dashboard" replace />} />
             </Route>
