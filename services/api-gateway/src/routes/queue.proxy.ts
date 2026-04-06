@@ -1,12 +1,14 @@
 import { Router } from "express";
 import { services } from "../config/services";
+import { authMiddleware } from "../middlewares/auth.middleware";
 import { buildServiceProxy } from "../utils/createProxy";
 
 const router = Router();
 
 router.use(
   "/",
-  buildServiceProxy(`${services.queue}/api/v1/queue`, "^/api(?:/v1)?/queue")
+  authMiddleware,
+  buildServiceProxy(services.queue, "^/", "/api/v1/queue/")
 );
 
 export default router;
